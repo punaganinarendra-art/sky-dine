@@ -1,0 +1,32 @@
+# SkyDine Environment Variables Example
+# Copy this file to .env on your EC2 instance or local dev machine.
+
+# Flask Backend
+FLASK_ENV=production
+FLASK_DEBUG=false
+FLASK_PORT=5000
+LOG_LEVEL=INFO
+CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
+
+# JWT Authentication (REQUIRED in production - never hardcode in source code)
+JWT_SECRET_KEY=replace-with-a-64-char-random-secret
+JWT_ACCESS_TOKEN_EXPIRES_MINUTES=60
+
+# AWS Configuration
+# Do NOT store AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY here on EC2.
+# Attach the SkyDine IAM Instance Profile to your EC2 instance so Boto3
+# acquires temporary credentials automatically.
+AWS_REGION=us-east-1
+
+# Amazon DynamoDB Tables (4 mandatory tables)
+DYNAMODB_USERS_TABLE=SkyDine_Users
+DYNAMODB_RESTAURANTS_TABLE=SkyDine_Restaurants
+DYNAMODB_MENU_TABLE=SkyDine_Menu
+DYNAMODB_ORDERS_TABLE=SkyDine_Orders
+
+# Amazon SNS Topic ARN for order lifecycle notifications
+SNS_ORDER_TOPIC_ARN=arn:aws:sns:us-east-1:123456789012:SkyDineOrderUpdates
+
+# Frontend (Vite)
+# In production behind Nginx (aws/nginx.conf), set VITE_API_BASE_URL=/api
+VITE_API_BASE_URL=http://localhost:5000/api
